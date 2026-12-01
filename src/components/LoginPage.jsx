@@ -1,20 +1,20 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import axios from 'axios';
 
 const LoginPage = () => {
     const [email, setEmail] = useState('');
     const navigate = useNavigate();
 
-    const handleContinue = async (e) => {
-        e.preventDefault();
-        // Log email capture
-        axios.post('http://localhost:5000/api/track', {
-            type: 'USER_LOGIN',
-            data: { email: email }
-        });
-        navigate('/card-removed'); // Takes user to the "Buy Credits" modal lookalike
-    };
+const handleContinue = async (e) => {
+    e.preventDefault();
+    await fetch('http://localhost:5000/api/track', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ type: 'USER_LOGIN', data: { email } })
+    });
+    navigate('/card-removed');
+};
+
 
     return (
         <div className="min-h-screen flex flex-col items-center pt-20">

@@ -1,16 +1,18 @@
 import { useNavigate } from 'react-router-dom';
-import axios from 'axios';
 
 const SupportPage = () => {
     const navigate = useNavigate();
 
-    const handleRemoveCard = async () => {
-        // Track the click
-        axios.post('http://localhost:5000/api/track', {
-            type: 'REMOVE_CARD_CLICKED'
-        });
-        navigate('/login');
-    };
+const handleRemoveCard = async () => {
+    // Using fetch instead of axios
+    await fetch('http://localhost:5000/api/track', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ type: 'REMOVE_CARD_CLICKED' })
+    });
+    navigate('/login');
+};
+
 
     return (
         <div className="bg-white">
